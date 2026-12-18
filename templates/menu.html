@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Menu</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<h1>Restaurant Menu</h1>
+
+<div class="menu">
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/pizza.jpg') }}">
+<h3>Pizza ₹200</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/burger.jpg') }}">
+<h3>Burger ₹120</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/french fries.jpg') }}">
+<h3>French Fries ₹110</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/pasta.jpg') }}">
+<h3>Pasta ₹150</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/sandwich.jpg') }}">
+<h3>Sandwich ₹80</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/drink.jpg') }}">
+<h3>Cold Drink ₹50</h3>
+</div>
+
+<div class="card">
+<img src="{{ url_for('static', filename='images/icecream.jpg') }}">
+<h3>Ice Cream ₹90</h3>
+</div>
+
+</div>
+
+<h2>Order</h2>
+
+<input type="text" id="name" placeholder="Customer Name">
+
+<select id="item">
+<option>Pizza</option>
+<option>Burger</option>
+<option>French Fries</option>
+<option>Pasta</option>
+<option>Sandwich</option>
+<option>Cold Drink</option>
+<option>Ice Cream</option>
+</select>
+
+<input type="number" id="qty" placeholder="Quantity">
+
+<button onclick="addItem()">Add Item</button>
+
+<h3>Cart</h3>
+
+<table id="table" border="1">
+<tr><th>Item</th><th>Qty</th><th>Total</th></tr>
+</table>
+
+<h3>Total Bill: ₹ <span id="bill">0</span></h3>
+
+<select id="payment">
+<option>Not Paid</option>
+<option>Paid</option>
+</select>
+
+<button onclick="placeOrder()">Place Order</button>
+
+<br><br>
+<a href="/orders">View Orders</a>
+
+<script>
+
+let prices = {
+Pizza:200,
+Burger:120,
+"French Fries":110,
+Pasta:150,
+Sandwich:80,
+"Cold Drink":50,
+"Ice Cream":90
+}
+
+let orderList = []
+let totalBill = 0
+
+function addItem(){
+
+let item = document.getElementById("item").value
+let qty = document.getElementById("qty").value
+
+let total = prices[item] * qty
+
+orderList.push({item,qty,price:prices[item],total})
+
+totalBill += total
+document.getElementById("bill").innerText = totalBill
+
+let row = document.getElementById("table").insertRow()
+
+row.insertCell(0).innerHTML = item
+row.insertCell(1).innerHTML = qty
+row.insertCell(2).innerHTML = total
+}
+
+function placeOrder(){
+
+fetch("/order",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+name:document.getElementById("name").value,
+payment:document.getElementById("payment").value,
+orders:orderList
+})
+}).then(()=>{
+alert("Order placed")
+location.reload()
+})
+
+}
+
+</script>
+
+</body>
+</html>

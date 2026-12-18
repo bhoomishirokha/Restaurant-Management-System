@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Edit Order</title>
+</head>
+
+<body>
+
+<h2>Edit Order</h2>
+
+<form action="/update" method="POST">
+
+<input type="hidden" name="id" value="{{order[0]}}">
+
+<p>Name: {{order[1]}}</p>
+<p>Item: {{order[2]}}</p>
+
+<input type="hidden" name="item" value="{{order[2]}}">
+
+<input type="number" name="quantity" value="{{order[4]}}">
+
+<button type="submit">Update</button>
+
+</form>
+
+</body>
+</html>
